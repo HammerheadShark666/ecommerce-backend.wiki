@@ -6,6 +6,6 @@ Skills include:
 
 * [Clean Architecture](Clean-Architecture)
 * [Vertical Slices](Vertical-Slices)
-* .NET 10
-* Azure 
+* [.NET 10](.NET-10)
+* [Azure](Azure)
 * Sql Server
