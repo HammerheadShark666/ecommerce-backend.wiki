@@ -5,7 +5,7 @@ The ECommerce backend project have been created to demonstrate my updated skill 
 Skills include:
 
 * [Clean Architecture](Clean-Architecture)
-* Vertical Slices
+* [Vertical Slices](Vertical-Slices)
 * .NET 10
 * Azure 
 * Sql Server
