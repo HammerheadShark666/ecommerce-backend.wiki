@@ -8,4 +8,4 @@ Skills include:
 * [Vertical Slices](Vertical-Slices)
 * [.NET 10](.NET-10)
 * [Azure](Azure)
-* Sql Server
+* [Sql Server/Entity Framework](Sql-Server-Entity-Framework)
