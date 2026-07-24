@@ -127,8 +127,7 @@ If any validation fails, the request is rejected.
 **HTTP 200 OK**
 
 ```json
-{
-  "success": true,
+{ 
   "message": "Registration verified"
 }
 ```
