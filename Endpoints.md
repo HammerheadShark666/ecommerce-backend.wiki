@@ -1,22 +1,44 @@
-/register
 
-/register/verify-email
 
-/register/request-verify-email
+#### /register (POST)
 
-/2fa/enrol
+##### Body
+<pre>
+{  
+   "email": "",
+   "password": "",
+   "confirmPassword": "",
+   "firstName": "",
+   "lastName": "",
+   "phoneNumber": ""
+}
+</pre>
 
-/2fa/enrol/confirm
+#### Response
 
-/2fa/status
+<pre>
+{  
+   "message": ""
+}
+</pre>
 
-/login
+### /register/verify-email
 
-/login/2fa/verify
+### /register/request-verify-email
 
-/refresh-token
+### /2fa/enrol
 
-/forgotten-password
+### /2fa/enrol/confirm
 
-/forgotten-password/reset/validate
+### /2fa/status
+
+### /login
+
+### /login/2fa/verify
+
+### /refresh-token
+
+### /forgotten-password
+
+### /forgotten-password/reset/validate
 
