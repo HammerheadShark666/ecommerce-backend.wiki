@@ -8,7 +8,9 @@ Select a section below to view the endpoints for that area of the API.
 * [Registration](Endpoints-‐-Registration)
 * [Login](Endpoints-‐-Login)
 * [Two Factor Enrolment](Endpoints-‐-Two-Factor-Enrolment)
-* [Refresh Token](Endpoint-‐-RefreshToken)
+* [Refresh Token](Endpoint-‐-Refresh-Token)
+* [Forgotten Password](Endpoints-‐-Forgotten-Password)
+
 
 ### /2fa/enrol
 
