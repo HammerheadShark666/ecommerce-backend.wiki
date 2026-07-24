@@ -7,33 +7,8 @@ Select a section below to view the endpoints for that area of the API.
 
 * [Registration](Endpoints-‐-Registration)
 
-
-
-#### /register (POST)
-
-##### Body
-<pre>
-{  
-   "email": "",
-   "password": "",
-   "confirmPassword": "",
-   "firstName": "",
-   "lastName": "",
-   "phoneNumber": ""
-}
-</pre>
-
-#### Response
-
-<pre>
-{  
-   "message": ""
-}
-</pre>
-
-### /register/verify-email
-
-### /register/request-verify-email
+ 
+ 
 
 ### /2fa/enrol
 
