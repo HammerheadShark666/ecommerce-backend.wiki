@@ -9,3 +9,4 @@ Skills include:
 * [.NET 10](.NET-10)
 * [Azure](Azure)
 * [Sql Server/Entity Framework](Sql-Server-Entity-Framework)
+* [Api Endpoints](Endpoints)
