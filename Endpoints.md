@@ -1,5 +1,11 @@
 
 
+Endpoints-‐-Registration
+
+
+
+
+
 #### /register (POST)
 
 ##### Body
