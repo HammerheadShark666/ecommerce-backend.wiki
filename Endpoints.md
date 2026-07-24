@@ -7,6 +7,7 @@ Select a section below to view the endpoints for that area of the API.
 
 * [Registration](Endpoints-‐-Registration)
 * [Login](Endpoints-‐-Login)
+* [Two Factor Enrolment](Endpoints-‐-Two-Factor-Enrolment)
  
 
 ### /2fa/enrol
