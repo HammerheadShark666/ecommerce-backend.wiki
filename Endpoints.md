@@ -6,8 +6,7 @@ This section provides an overview of all available API endpoints, organised by f
 Select a section below to view the endpoints for that area of the API.
 
 * [Registration](Endpoints-‐-Registration)
-
- 
+* [Login](Endpoints-‐-Login)
  
 
 ### /2fa/enrol
