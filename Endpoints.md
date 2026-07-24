@@ -10,7 +10,7 @@ Select a section below to view the endpoints for that area of the API.
 * [Two Factor Enrolment](Endpoints-‐-Two-Factor-Enrolment)
 * [Refresh Token](Endpoint-‐-Refresh-Token)
 * [Forgotten Password](Endpoints-‐-Forgotten-Password)
-
+* [Check Two Factor Authentication Status](Endpoints-‐-Check-Two-Factor-Authentication-Status)
 
 ### /2fa/enrol
 
