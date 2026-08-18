@@ -70,6 +70,37 @@ When the 2FA code is successfully verified, the endpoint returns a JWT authentic
 }
 ```
 
+### Invalid Credentials Failure
+
+**HTTP 401 Unauthorized**
+
+A `401 Unauthorized` response is returned if the authentication fails.
+
+
+### Validation Failure
+
+**HTTP 400 Bad Request**
+
+If the request fails validation, a response similar to the following is returned:
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "email": [
+      "Email is required.",
+      "Email is not valid.",
+      "Email is not valid."
+    ]
+  },
+  "traceId": "00-4e70b9154157632e20ba1ccf7c026e5c-fad55ae9fd15b2a8-00"
+}
+```
+
+---
+
 ### Response Fields
 
 | Field | Type | Description |
@@ -93,13 +124,7 @@ The refresh token can be used to obtain a new JWT token when the current JWT exp
 | Purpose | Used to obtain a new JWT authentication token |
 
 The refresh token is not included in the JSON response. It is provided to the client through the response cookie.
-
-### Failure
-
-**HTTP 401 Unauthorized**
-
-A `401 Unauthorized` response is returned if the login request fails.
-
+ 
 ## Authentication Flow
 
 1. Submit the user's email and password to `/login`.
