@@ -7,6 +7,7 @@ This section provides an overview of all available API endpoints, organised by f
 
 * [Registration](Endpoints-‐-Registration)
 * [Login](Endpoints-‐-Login)
+* [Login (2fa)](Endpoints-‐-Login2fa)
 * [Two Factor Enrolment](Endpoints-‐-Two-Factor-Enrolment)
 * [Refresh Token](Endpoint-‐-Refresh-Token)
 * [Forgotten Password](Endpoints-‐-Forgotten-Password)
