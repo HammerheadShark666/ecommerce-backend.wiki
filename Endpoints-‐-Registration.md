@@ -1,8 +1,18 @@
-# Register
+# Registration
 
-Creates a new customer account for the eCommerce platform.
+The registration process consists of three main steps:
 
-## Endpoint - /register
+1. **Register** — creates the registration request and sends a 6-digit verification code to the user's email address.
+2. **Verify Email** — validates the verification code supplied by the user and completes email verification.
+3. **Request Verification Email** — allows the user to request another verification email if required.
+
+---
+
+# 1. Register
+
+Initiates the user registration process. Once the registration request has been successfully submitted, a 6-digit verification code is sent to the user's email address.
+
+## Endpoint
 
 | Method | Endpoint |
 |--------|----------|
@@ -25,24 +35,22 @@ Creates a new customer account for the eCommerce platform.
 
 | Field | Type | Required | Description |
 |------|------|----------|-------------|
-| `email` | string | Yes | User's email address. Must be a valid email format and cannot contain whitespace. |
-| `password` | string | Yes | User's password. Minimum length of 8 characters. |
-| `confirmPassword` | string | Yes | Must match the value of `password`. Minimum length of 8 characters. |
-| `firstName` | string | Yes | User's first name. |
-| `lastName` | string | Yes | User's last name. |
-| `phoneNumber` | string | Yes | User's contact phone number. |
+| `email` | string | Yes | The user's email address. Must be a valid email address and cannot contain whitespace. |
+| `password` | string | Yes | The user's password. Must be at least 8 characters long. |
+| `confirmPassword` | string | Yes | Must be at least 8 characters long and match the `password` field. |
+| `firstName` | string | Yes | The user's first name. Maximum 100 characters. |
+| `lastName` | string | Yes | The user's last name. Maximum 100 characters. |
+| `phoneNumber` | string | No | The user's phone number. |
 
 ## Validation
 
-The following validation rules are applied before a user account is created:
-
 | Field | Validation |
 |------|------------|
-| `email` | Required, must be a valid email address, and must not contain any whitespace. |
-| `password` | Required, minimum length of 8 characters. |
-| `confirmPassword` | Required, minimum length of 8 characters, and must exactly match `password`. |
-| `firstName` | Required, maximum length of 100 characters. |
-| `lastName` | Required, maximum length of 100 characters. |
+| `email` | Required, must be a valid email address, and must not contain whitespace. |
+| `password` | Required and must be at least 8 characters long. |
+| `confirmPassword` | Required, must be at least 8 characters long, and must match `password`. |
+| `firstName` | Required and must be no more than 100 characters. |
+| `lastName` | Required and must be no more than 100 characters. |
 
 ## Response
 
@@ -50,34 +58,53 @@ The following validation rules are applied before a user account is created:
 
 **HTTP 200 OK**
 
-The account has been created successfully.
+```text
+Registration initiated successfully. Email sent to verify email.
+```
 
-## Validation Errors
+A 6-digit verification code is sent to the email address supplied during registration.
 
-The API may return one or more of the following validation messages if the request is invalid:
+The user must provide this code to the `/register/verify-email` endpoint to complete email verification.
 
-| Condition | Error Message |
-|----------|---------------|
-| Email not provided | `Email is required.` |
-| Invalid email format | `Email is not valid.` |
-| Email contains whitespace | `Email is not valid.` |
-| Password not provided | `Password is required.` |
-| Password less than 8 characters | `Password must be at least 8 characters.` |
-| Confirm password not provided | `Confirm password is required.` |
-| Confirm password less than 8 characters | `Confirm password must be at least 8 characters.` |
-| Passwords do not match | `Passwords do not match.` |
-| First name less than or equal to 100 characters | `First name must be at most 100 characters.` |
-| Last name less than or equal to 100 characters | `Last name must be at most 100 characters.` |
+### Email Already Exists
 
-## Notes
+**HTTP 409 Conflict**
 
-- Both `password` and `confirmPassword` must contain the same value.
-- The endpoint validates the request before attempting to create the account.
-- Clients should ensure all required fields are supplied and meet the validation requirements before submitting the request.
+If an account already exists using the supplied email address, the API returns:
 
-## Endpoint - /register/verify-email
+```text
+An account with this email already exists.
+```
 
-Verifies a user's email address by validating the verification code sent during registration.
+### Validation Failure
+
+**HTTP 400 Bad Request**
+
+If the request fails validation, a response similar to the following is returned:
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "email": [
+      "Email is required.",
+      "Email is not valid.",
+      "Email is not valid."
+    ]
+  },
+  "traceId": "00-4e70b9154157632e20ba1ccf7c026e5c-fad55ae9fd15b2a8-00"
+}
+```
+
+---
+
+# 2. Verify Registration Email
+
+Verifies the user's email address using the 6-digit verification code received by email.
+
+Once successfully verified, the user receives a confirmation email indicating that registration has been completed.
 
 ## Endpoint
 
@@ -99,45 +126,14 @@ Verifies a user's email address by validating the verification code sent during 
 | Field | Type | Required | Description |
 |------|------|----------|-------------|
 | `email` | string | Yes | The email address used during registration. |
-| `code` | string | Yes | The email verification code sent to the user's email address. |
+| `code` | string | Yes | The 6-digit verification code received by email. |
 
 ## Validation
 
-The following request validation is performed before processing:
-
 | Field | Validation |
 |------|------------|
-| `email` | Required, must be a valid email address, and must not contain any whitespace. |
+| `email` | Required, must be a valid email address, and must not contain whitespace. |
 | `code` | Required and must be exactly 6 characters long. |
-
-The following business validation is then performed:
-
-| Validation | Result |
-|------------|--------|
-| User exists with the supplied email address | Required |
-| Verification code matches the stored code | Required |
-| Verification code has not expired | Required |
-
-If any validation fails, the request is rejected.
-
-## Response
-
-### Success
-
-**HTTP 200 OK**
-
-```json
-{ 
-  "message": "Registration verified"
-}
-```
-
-### Response Fields
-
-| Field | Type | Description |
-|------|------|-------------|
-| `success` | boolean | Indicates whether the verification was successful. |
-| `message` | string | A message describing the result of the operation. |
 
 ## Validation Errors
 
@@ -149,29 +145,61 @@ If any validation fails, the request is rejected.
 | Code not provided | `Code is required.` |
 | Code is not 6 characters | `Code must be 6 characters.` |
 
-## Possible Errors
+## Response
 
-| Condition | Result |
-|----------|--------|
-| Verification code is invalid | Verification fails |
-| Verification code has expired | `VerificationCodeExpiredException` is returned |
-| Email and verification code do not match | Verification fails |
+### Success
 
-## Notes
+**HTTP 200 OK**
 
-- The verification code must match the one generated during registration.
-- Verification codes are time-limited and cannot be used after they expire.
-- Once successfully verified, the user's registration is completed and the account is activated.
- 
-## Endpoint - /register/request-verify-email 
+```text
+Registration email verified
+```
 
-Requests a new email verification code for a registered user whose email address has not yet been verified.
+After successful verification, a confirmation email is also sent to the user.
+
+### Authentication Failure
+
+**HTTP 401 Unauthorized**
+
+If the supplied credentials or verification details are invalid:
+
+```text
+The provided credentials are invalid.
+```
+
+### Validation Failure
+
+**HTTP 400 Bad Request**
+
+If the request fails validation, a response similar to the following is returned:
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "email": [
+      "Email is required.",
+      "Email is not valid.",
+      "Email is not valid."
+    ]
+  },
+  "traceId": "00-4e70b9154157632e20ba1ccf7c026e5c-fad55ae9fd15b2a8-00"
+}
+```
+
+---
+
+# 3. Request Verification Email
+
+Allows a user to request another registration verification email if they have not yet verified their email address.
 
 ## Endpoint
 
 | Method | Endpoint |
 |--------|----------|
-| `POST` | `/register/request-verify-email` |
+| `POST` | `/request-verify-email` |
 
 ## Request Body
 
@@ -185,42 +213,13 @@ Requests a new email verification code for a registered user whose email address
 
 | Field | Type | Required | Description |
 |------|------|----------|-------------|
-| `email` | string | Yes | The email address of the account awaiting verification. |
+| `email` | string | Yes | The email address associated with the registration. |
 
 ## Validation
 
-The following request validation is performed before processing:
-
 | Field | Validation |
 |------|------------|
-| `email` | Required, must be a valid email address, and must not contain any whitespace. |
-
-The following business validation is then performed:
-
-| Validation | Result |
-|------------|--------|
-| User exists with the supplied email address | Required |
-| User's email has not already been verified | Required |
-
-If any validation fails, the request is rejected.
-
-## Response
-
-### Success
-
-**HTTP 200 OK**
-
-```json
-{
-  "message": "Send verify registration email initiated successfully."
-}
-```
-
-### Response Fields
-
-| Field | Type | Description |
-|------|------|-------------|
-| `message` | string | Confirms that the request to send a verification email has been initiated successfully. |
+| `email` | Required, must be a valid email address, and must not contain whitespace. |
 
 ## Validation Errors
 
@@ -230,15 +229,79 @@ If any validation fails, the request is rejected.
 | Invalid email format | `Email is not valid.` |
 | Email contains whitespace | `Email is not valid.` |
 
-## Possible Errors
+## Response
 
-| Condition | Result |
-|----------|--------|
-| Email has already been verified | `RegistrationEmailAlreadyVerifiedException` is returned |
-| No unverified account exists for the supplied email | Request fails |
+### Verification Email Sent
 
-## Notes
+**HTTP 200 OK**
 
-- This endpoint is intended for users who have registered but have not yet verified their email address.
-- A new verification code is generated and sent to the user's email address.
-- Verified accounts cannot request additional registration verification emails.
+```text
+Send verify registration email initiated successfully.
+```
+
+A new verification email is sent to the supplied email address.
+
+### Registration Already Verified
+
+**HTTP 200 OK**
+
+```text
+Registration has already been verified.
+```
+
+This indicates that the user's registration email has already been successfully verified, so another verification email is not required.
+
+### Authentication Failure
+
+**HTTP 401 Unauthorized**
+
+If the supplied credentials are invalid:
+
+```text
+The provided credentials are invalid.
+```
+
+### Validation Failure
+
+**HTTP 400 Bad Request**
+
+If the request fails validation, a response similar to the following is returned:
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "email": [
+      "Email is required.",
+      "Email is not valid.",
+      "Email is not valid."
+    ]
+  },
+  "traceId": "00-4e70b9154157632e20ba1ccf7c026e5c-fad55ae9fd15b2a8-00"
+}
+```
+
+---
+
+# Registration Flow
+
+The complete registration process is:
+
+1. The user submits their details to `POST /register`.
+2. The API validates the registration details.
+3. If the email is already registered, a `409 Conflict` response is returned.
+4. If registration is successful, a 6-digit verification code is sent to the user's email address.
+5. The user submits the email address and verification code to `POST /register/verify-email`.
+6. The API validates the verification code.
+7. If successful, the email is verified and a registration confirmation email is sent.
+8. If the user does not receive the verification email, they can request another one using `POST /request-verify-email`.
+
+## Summary
+
+| Step | Endpoint | Purpose |
+|------|----------|---------|
+| 1 | `POST /register` | Initiates registration and sends the verification code. |
+| 2 | `POST /register/verify-email` | Verifies the email using the 6-digit code. |
+| 3 | `POST /request-verify-email` | Requests another verification email. |
