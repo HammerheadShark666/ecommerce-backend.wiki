@@ -60,6 +60,30 @@ A successful request returns a new JWT token and refresh token.
 }
 ```
 
+### Validation Failure
+
+**HTTP 400 Bad Request**
+
+If the request fails validation, a response similar to the following is returned:
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "email": [
+      "Email is required.",
+      "Email is not valid.",
+      "Email is not valid."
+    ]
+  },
+  "traceId": "00-4e70b9154157632e20ba1ccf7c026e5c-fad55ae9fd15b2a8-00"
+}
+```
+
+---
+
 ### Response Fields
 
 | Field | Type | Description |
