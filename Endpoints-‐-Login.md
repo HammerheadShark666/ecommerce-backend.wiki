@@ -48,6 +48,10 @@ The following validation is performed before processing the login request:
 
 ## Response
 
+**HTTP 401 Unauthorized**
+
+A `401 Unauthorized` response is returned if the authentication fails.
+
 The response depends on whether two-factor authentication is enabled for the user.
 
 ### 2FA Required
