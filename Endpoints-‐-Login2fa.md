@@ -94,6 +94,12 @@ The refresh token can be used to obtain a new JWT token when the current JWT exp
 
 The refresh token is not included in the JSON response. It is provided to the client through the response cookie.
 
+### Failure
+
+**HTTP 401 Unauthorized**
+
+A `401 Unauthorized` response is returned if the login request fails.
+
 ## Authentication Flow
 
 1. Submit the user's email and password to `/login`.
