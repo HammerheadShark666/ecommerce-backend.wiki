@@ -47,11 +47,7 @@ The following validation is performed before processing the login request:
 | Password less than 8 characters | `Password must be at least 8 characters.` |
 
 ## Response
-
-**HTTP 401 Unauthorized**
-
-A `401 Unauthorized` response is returned if the authentication fails.
-
+ 
 The response depends on whether two-factor authentication is enabled for the user.
 
 ### 2FA Required
@@ -67,6 +63,37 @@ When 2FA is enabled, the login is not completed immediately. The response contai
   "pendingTokenId": "..."
 }
 ```
+
+### Invalid Credentials Failure
+
+**HTTP 401 Unauthorized**
+
+A `401 Unauthorized` response is returned if the authentication fails.
+
+
+### Validation Failure
+
+**HTTP 400 Bad Request**
+
+If the request fails validation, a response similar to the following is returned:
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.1",
+  "title": "One or more validation errors occurred.",
+  "status": 400,
+  "errors": {
+    "email": [
+      "Email is required.",
+      "Email is not valid.",
+      "Email is not valid."
+    ]
+  },
+  "traceId": "00-4e70b9154157632e20ba1ccf7c026e5c-fad55ae9fd15b2a8-00"
+}
+```
+
+---
 
 ### Response Fields
 
