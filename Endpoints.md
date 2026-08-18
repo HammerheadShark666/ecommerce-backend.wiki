@@ -16,7 +16,6 @@ This section provides an overview of all available API endpoints, organised by f
 
 ### /2fa/enrol/confirm
 
-### /2fa/status
 
 ### /login
 
