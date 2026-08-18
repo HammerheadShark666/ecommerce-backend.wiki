@@ -13,25 +13,7 @@ This section provides an overview of all available API endpoints, organised by f
 * [Forgotten Password](Endpoints-‐-Forgotten-Password)
 * [Check Two Factor Authentication Status](Endpoints-‐-Check-Two-Factor-Authentication-Status)
 
-### /2fa/enrol
-
-### /2fa/enrol/confirm
-
-### /2fa/status
-
-### /login
-
-### /login/2fa/verify
-
-### /refresh-token
-
-### /forgotten-password
-
-### /forgotten-password/reset/validate
-
-
 ### Admin
-
 
 ### Commercial
 
